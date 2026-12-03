@@ -1,0 +1,482 @@
+/* 우주과학 탐험 - 스타일 (색상·규칙은 스타일.md 참고) */
+
+:root {
+  --sky: #7dd3fc;
+  --sky-light: #bae6fd;
+  --sky-deep: #0ea5e9;
+  --space: #0b1530;
+  --space-2: #13224a;
+  --text: #e8f6ff;
+  --muted: #9fc3dd;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "맑은 고딕", "Malgun Gothic", sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--space);
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 15%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 50%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 85%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 90%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 65% 35%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 50%, #fff 50%, transparent 51%);
+  background-size: 400px 400px;
+  background-attachment: fixed;
+}
+
+/* 상단 */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(11, 21, 48, 0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.3);
+  padding: 14px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+header h1 { font-size: 1.4rem; color: var(--sky); letter-spacing: 1px; }
+nav a {
+  color: var(--text); text-decoration: none;
+  margin-left: 24px; font-size: 0.95rem;
+}
+nav a:hover { color: var(--sky); }
+nav a.active { color: var(--sky); font-weight: bold; border-bottom: 2px solid var(--sky); }
+.logo { color: inherit; text-decoration: none; }
+
+/* 배너 */
+.hero {
+  text-align: center;
+  padding: 80px 20px 70px;
+  background: radial-gradient(ellipse at center, rgba(125, 211, 252, 0.25), transparent 70%);
+}
+.hero h2 { font-size: 2.4rem; color: var(--sky-light); margin-bottom: 12px; }
+.hero p { color: var(--muted); font-size: 1.1rem; }
+.planet {
+  width: 120px; height: 120px; margin: 0 auto 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--sky-light), var(--sky-deep) 60%, #075985);
+  box-shadow: 0 0 60px rgba(125, 211, 252, 0.6);
+  position: relative;
+}
+.planet::after {
+  content: ""; position: absolute;
+  left: -30px; right: -30px; top: 50%; height: 20px;
+  margin-top: -10px;
+  border: 3px solid rgba(186, 230, 253, 0.7);
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+
+/* 본문 + 사이드바 */
+.layout {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  align-items: start;
+}
+.section-title {
+  color: var(--sky); font-size: 1.3rem; margin-bottom: 18px;
+  border-left: 4px solid var(--sky); padding-left: 10px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: linear-gradient(160deg, var(--space-2), rgba(14, 165, 233, 0.15));
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 14px;
+  padding: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(125, 211, 252, 0.25);
+}
+.card .icon { font-size: 2rem; margin-bottom: 8px; }
+.card h3 { color: var(--sky-light); margin-bottom: 6px; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+/* 사이드바 */
+aside {
+  position: sticky; top: 80px;
+  background: rgba(19, 34, 74, 0.9);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 16px;
+  padding: 20px;
+}
+aside h2 { color: var(--sky); font-size: 1.15rem; margin-bottom: 4px; }
+aside .hint { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+.quiz {
+  background: var(--space);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.quiz .num {
+  display: inline-block;
+  background: var(--sky); color: var(--space);
+  font-weight: bold; font-size: 0.8rem;
+  border-radius: 20px; padding: 1px 10px; margin-bottom: 8px;
+}
+.quiz .q { font-size: 0.95rem; margin-bottom: 10px; }
+.quiz .options { display: flex; flex-direction: column; gap: 6px; }
+.quiz button {
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit; font-size: 0.9rem;
+  cursor: pointer;
+}
+.quiz button:hover:not(:disabled) { background: rgba(125, 211, 252, 0.15); }
+.quiz button.correct { background: rgba(34, 197, 94, 0.3); border-color: #4ade80; }
+.quiz button.wrong { background: rgba(239, 68, 68, 0.3); border-color: #f87171; }
+.quiz button:disabled { cursor: default; }
+.quiz .result { margin-top: 8px; font-size: 0.85rem; min-height: 1.2em; color: var(--sky-light); }
+.quiz-error { color: #fca5a5; font-size: 0.9rem; }
+.score {text-align: center; color: var(--sky); font-weight: bold; margin-top: 4px; }
+
+footer {
+  text-align: center; padding: 24px;
+  color: var(--muted); font-size: 0.85rem;
+  border-top: 1px solid rgba(125, 211, 252, 0.2);
+}
+
+/* 하위 페이지 공통 */
+.section-desc { color: var(--muted); font-size: 0.95rem; margin: -10px 0 16px; }
+main .cards + .section-title,
+.sun-card + .section-title { margin-top: 36px; }
+.facts {
+  list-style: none;
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px dashed rgba(125, 211, 252, 0.3);
+  font-size: 0.85rem;
+}
+.facts li { display: flex; justify-content: space-between; color: var(--sky-light); }
+.facts span { color: var(--muted); }
+.note { color: var(--muted); font-size: 0.85rem; margin-top: 20px; }
+
+/* 탭 네비게이션 (지구형 / 목성형 행성 전환) */
+.tabs {
+  display: flex; gap: 8px;
+  margin: 32px 0 24px;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.3);
+}
+.tab {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 10px 20px;
+  font-family: inherit; font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--sky-light); }
+.tab.active {
+  color: var(--sky);
+  font-weight: bold;
+  background: var(--space-2);
+  border-color: rgba(125, 211, 252, 0.3);
+  border-bottom: 2px solid var(--space-2);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* 사이드바 없는 전체 폭 레이아웃 */
+.layout-full { grid-template-columns: 1fr; max-width: 1000px; }
+
+/* 누르면 문제가 나오는 카드 */
+.card.clickable { cursor: pointer; position: relative; }
+.card.clickable::after {
+  content: "🧠 문제 풀기";
+  position: absolute; top: 16px; right: 16px;
+  font-size: 0.75rem; font-weight: bold;
+  color: var(--space); background: var(--sky);
+  border-radius: 20px; padding: 2px 10px;
+  opacity: 0.85;
+}
+.card.clickable:hover::after { opacity: 1; }
+
+/* 효과음 카드 연출 (data-sfx) — 빛나며 커졌다가 하늘색 고리가 퍼짐 */
+.card.sfx-burst { animation: sfxPulse 0.65s ease-out; }
+.card.sfx-burst .icon { animation: sfxSpin 0.65s ease-out; display: inline-block; }
+.card.sfx-burst::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--sky);
+  animation: sfxRing 0.65s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes sfxPulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 rgba(125, 211, 252, 0); }
+  30%  { transform: scale(1.04); box-shadow: 0 0 40px rgba(125, 211, 252, 0.8); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(125, 211, 252, 0); }
+}
+@keyframes sfxSpin {
+  from { transform: rotate(0) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.4); }
+  to   { transform: rotate(360deg) scale(1); }
+}
+@keyframes sfxRing {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.25); }
+}
+
+/* 가운데 팝업 */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(3, 8, 20, 0.75);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; animation: fadeIn 0.2s; }
+.modal {
+  position: relative;
+  width: 100%; max-width: 440px;
+  background: linear-gradient(160deg, var(--space-2), var(--space));
+  border: 1px solid var(--sky);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 0 40px rgba(125, 211, 252, 0.35);
+}
+.modal .num {
+  display: inline-block;
+  background: var(--sky); color: var(--space);
+  font-weight: bold; font-size: 0.8rem;
+  border-radius: 20px; padding: 1px 10px;
+}
+.modal-title { color: var(--sky-light); font-size: 1.6rem; margin: 8px 0 4px; }
+.modal .q { font-size: 1.05rem; margin-bottom: 16px; }
+.modal .options { display: flex; flex-direction: column; gap: 8px; }
+.modal .options button {
+  text-align: left;
+  background: transparent; color: var(--text);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: inherit; font-size: 0.95rem;
+  cursor: pointer;
+}
+.modal .options button:hover:not(:disabled) { background: rgba(125, 211, 252, 0.15); }
+.modal .options button.correct { background: rgba(34, 197, 94, 0.3); border-color: #4ade80; }
+.modal .options button.wrong { background: rgba(239, 68, 68, 0.3); border-color: #f87171; }
+.modal .options button:disabled { cursor: default; }
+.modal .result { margin-top: 12px; min-height: 1.4em; color: var(--sky-light); }
+.modal-score { margin-top: 8px; font-size: 0.85rem; color: var(--muted); text-align: right; }
+.modal-close {
+  position: absolute; top: 12px; right: 14px;
+  background: transparent; border: none;
+  color: var(--muted); font-size: 1.6rem; line-height: 1;
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--sky); }
+
+/* 슬라이드형 문제 팝업 — 스크롤 없이 한 화면에 */
+.slide-modal {
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.modal-head .modal-close { position: static; margin-left: auto; }
+.dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(125, 211, 252, 0.25);
+  transition: transform 0.2s;
+}
+.dot.ok { background: #4ade80; }
+.dot.no { background: #f87171; }
+.dot.now { transform: scale(1.5); box-shadow: 0 0 0 2px var(--sky); }
+.slide-viewport { overflow: hidden; }
+.slide-track { display: flex; transition: transform 0.35s ease; }
+.slide-track.no-anim { transition: none; }
+.slide { flex: 0 0 100%; padding: 2px; }
+.slide .modal-title { margin-top: 0; }
+.slide .q { margin-bottom: 14px; }
+.slide .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.slide .options b {
+  display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em;
+  text-align: center; border-radius: 50%;
+  background: rgba(125, 211, 252, 0.2); color: var(--sky);
+  font-size: 0.8rem; margin-right: 4px;
+}
+.slide .result { margin-top: 10px; min-height: 1.4em; color: var(--sky-light); }
+.slide-end { text-align: center; padding-top: 10px; }
+.end-icon { font-size: 2.2rem; }
+.slide-end .q { margin-bottom: 10px; font-size: 0.95rem; }
+
+/* 오답풀이 (결과 장) */
+.review {
+  text-align: left;
+  background: rgba(11, 21, 48, 0.8);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.review-empty { text-align: center; color: var(--sky-light); }
+.review-head {
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--sky); font-weight: bold; margin-bottom: 8px;
+}
+.review-nav {
+  background: transparent; color: var(--sky);
+  border: 1px solid rgba(125, 211, 252, 0.4); border-radius: 6px;
+  width: 30px; height: 26px; cursor: pointer; font-size: 0.75rem;
+}
+.review-nav:disabled { opacity: 0.3; cursor: default; }
+.review-q { margin-bottom: 6px; }
+.review-q b { color: var(--sky-light); margin-right: 4px; }
+.review-ans { margin: 2px 0; }
+.review-ans.mine { color: #fca5a5; }
+.review-ans.right { color: #86efac; }
+.review-explain {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px dashed rgba(125, 211, 252, 0.3);
+  color: var(--text);
+}
+.modal-foot {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgba(125, 211, 252, 0.2);
+}
+.modal-foot .modal-score { flex: 1; text-align: center; margin: 0; }
+.slide-btn {
+  background: transparent; color: var(--sky);
+  border: 1px solid var(--sky); border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit; font-size: 0.95rem; font-weight: bold;
+  cursor: pointer;
+}
+.slide-btn.primary { background: var(--sky); color: var(--space); }
+.slide-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.slide-btn:disabled { opacity: 0.35; cursor: default; }
+.slide-btn[hidden] { display: none; }
+@media (max-width: 480px) {
+  .slide .options { grid-template-columns: 1fr; }
+  .slide-modal { padding: 16px; }
+}
+
+/* 2·2 / 1 레이아웃: 카드 2개씩 두 줄 + 한 줄 전체 카드 */
+.cards-2 { grid-template-columns: repeat(2, 1fr); }
+.card-wide { display: flex; align-items: center; gap: 20px; }
+.card-wide .icon { font-size: 3rem; margin-bottom: 0; }
+@media (max-width: 560px) {
+  .cards-2 { grid-template-columns: 1fr; }
+  .card-wide { display: block; }
+}
+.more {
+  display: inline-block; margin-top: 10px;
+  color: var(--sky); text-decoration: none; font-size: 0.9rem; font-weight: bold;
+}
+.more:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: static; }
+  nav a { margin-left: 12px; }
+}
+
+/* ───────── 태양계 3D 페이지 ───────── */
+.page-3d { overflow: hidden; }
+.page-3d footer { display: none; }
+.space3d {
+  position: fixed; left: 0; right: 0; bottom: 0; top: 60px;   /* top은 JS가 상단 높이에 맞춤 */
+  background: #02040c;
+  overflow: hidden;
+}
+.space3d canvas { display: block; }
+.label-layer { position: absolute; top: 0; left: 0; pointer-events: none; }
+.planet-label {
+  pointer-events: auto; cursor: pointer;
+  color: var(--sky-light);
+  font-size: 12px; white-space: nowrap;
+  padding: 2px 9px;
+  background: rgba(11, 21, 48, 0.6);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 20px;
+}
+.planet-label:hover { background: var(--sky); color: var(--space); }
+
+.space-panel {
+  position: absolute; z-index: 2;
+  background: rgba(19, 34, 74, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+.space-panel[hidden] { display: none; }
+.space-ui { top: 16px; left: 16px; width: 250px; }
+.space-ui h2 { color: var(--sky); font-size: 1.1rem; margin-bottom: 10px; }
+.space-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.85rem; }
+.space-row input[type="range"] { flex: 1; accent-color: var(--sky); }
+.space-row input[type="checkbox"] { accent-color: var(--sky); }
+.space-row label { color: var(--muted); cursor: pointer; white-space: nowrap; }
+#speed-val { color: var(--sky-light); min-width: 3em; text-align: right; }
+.space-btn {
+  flex: 1;
+  background: transparent; color: var(--sky);
+  border: 1px solid rgba(125, 211, 252, 0.5); border-radius: 8px;
+  padding: 6px 8px;
+  font-family: inherit; font-size: 0.85rem; cursor: pointer;
+}
+.space-btn:hover { background: rgba(125, 211, 252, 0.15); }
+.space-sub { color: var(--muted); font-size: 0.75rem; margin-bottom: 6px; }
+.planet-picks { display: flex; flex-wrap: wrap; gap: 5px; }
+.planet-picks button {
+  background: rgba(11, 21, 48, 0.7); color: var(--text);
+  border: 1px solid rgba(125, 211, 252, 0.3); border-radius: 20px;
+  padding: 3px 9px;
+  font-family: inherit; font-size: 0.78rem; cursor: pointer;
+}
+.planet-picks button:hover { border-color: var(--sky); }
+.planet-picks button.active { background: var(--sky); color: var(--space); font-weight: bold; }
+
+.space-info { top: 16px; right: 16px; width: 290px; animation: fadeIn 0.3s; }
+.space-info .modal-close { position: absolute; top: 8px; right: 12px; }
+.info-icon { font-size: 2.2rem; }
+.space-info h3 { color: var(--sky-light); font-size: 1.4rem; margin: 2px 0 6px; }
+.space-info p { color: var(--muted); font-size: 0.9rem; }
+
+.space-hint {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  z-index: 2;
+  color: var(--muted); font-size: 0.8rem; white-space: nowrap;
+  background: rgba(11, 21, 48, 0.6);
+  padding: 4px 14px; border-radius: 20px;
+}
+.space-loading {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sky-light); font-size: 1.1rem;
+  background: #02040c;
+}
+
+@media (max-width: 760px) {
+  .space-ui { width: auto; right: 16px; }
+  .planet-picks, .space-sub { display: none; }
+  .space-info { top: auto; bottom: 50px; left: 16px; right: 16px; width: auto; }
+  .space-hint { display: none; }
+}
