@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>태양계 - 우주과학 탐험</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header>
@@ -45,7 +45,7 @@
         <h2 class="section-title">지구형 행성</h2>
         <p class="section-desc">태양과 가깝고, 단단한 암석으로 이루어진 작은 행성들이에요. 행성 카드를 누르면 문제가 나와요.</p>
         <div class="cards cards-2">
-          <div class="card clickable" data-planet="수성" data-sfx="warp">
+          <div class="card clickable" data-planet="수성" data-sfx="warp" data-mode="cbt">
             <div class="icon">🌑</div>
             <h3>수성</h3>
             <p>태양과 가장 가깝고, 태양계에서 가장 작은 행성이에요.</p>
@@ -149,10 +149,57 @@
     </div>
   </div>
 
+  <!-- CBT 모의고사 (오른쪽 사이드바) -->
+  <div class="cbt-panel" id="cbt" hidden role="dialog" aria-labelledby="cbt-title">
+    <div class="cbt-head">
+      <div>
+        <span class="num">CBT 모의고사</span>
+        <h3 id="cbt-title">태양계 CBT 모의고사</h3>
+      </div>
+      <button class="modal-close" id="cbt-close" aria-label="닫기">×</button>
+    </div>
+
+    <!-- 시험 화면 -->
+    <div class="cbt-exam" id="cbt-exam">
+      <div class="cbt-status">
+        <span>⏱ 남은 시간 <b id="cbt-time">00:00</b></span>
+        <span>안 푼 문제 <b id="cbt-left">0</b> / <span id="cbt-total">0</span></span>
+      </div>
+      <div class="cbt-body">
+        <p class="cbt-qnum"><b id="cbt-qnum">문제 1</b> <span id="cbt-topic"></span></p>
+        <p class="cbt-q" id="cbt-q"></p>
+        <div class="cbt-options" id="cbt-options"></div>
+      </div>
+      <div class="cbt-nav">
+        <button class="slide-btn" id="cbt-prev">◀ 이전</button>
+        <button class="slide-btn" id="cbt-next">다음 ▶</button>
+      </div>
+      <div class="cbt-sheet">
+        <p class="cbt-sheet-title">📋 답안 표기란 <small>번호를 누르면 그 문제로 가요</small></p>
+        <div class="cbt-grid" id="cbt-grid"></div>
+      </div>
+      <button class="slide-btn primary cbt-submit" id="cbt-submit">답안 제출</button>
+    </div>
+
+    <!-- 결과 화면 -->
+    <div class="cbt-result" id="cbt-result" hidden>
+      <div class="cbt-score">
+        <div class="end-icon" id="cbt-res-icon"></div>
+        <p class="cbt-score-num"><b id="cbt-res-score">0</b>점</p>
+        <p class="cbt-pass" id="cbt-res-pass"></p>
+        <p class="cbt-res-detail" id="cbt-res-detail"></p>
+      </div>
+      <div class="cbt-grid result" id="cbt-res-grid"></div>
+      <div class="review" id="cbt-review"></div>
+      <button class="slide-btn primary cbt-submit" id="cbt-retry">다시 응시하기</button>
+    </div>
+  </div>
+
   <footer>&copy; 2026 우주과학 탐험 홈페이지</footer>
 
   <script src="js/quiz-data.js?v=2"></script>
   <script src="js/sfx.js?v=2"></script>
+  <script src="js/cbt.js?v=1"></script>
   <script>
     // 지구형 / 목성형 행성 탭 전환
     const tabs = document.querySelectorAll(".tab");
@@ -330,16 +377,26 @@
 
     function closeQuiz() { modal.classList.remove("open"); }
 
-    // 카드 클릭 — data-sfx가 있으면 효과음과 빛 연출을 먼저 보여 준 뒤 팝업을 엽니다.
+    // 카드를 누르면 열 화면: data-mode="cbt"면 오른쪽 CBT 모의고사, 아니면 가운데 슬라이드 팝업
+    function openFor(card) {
+      if (card.dataset.mode !== "cbt") return openQuiz(card.dataset.planet);
+      if (!slides.length) {
+        alert(loadError || "문제를 아직 불러오지 못했어요. 잠시 후 다시 눌러 주세요.");
+        return;
+      }
+      CBT.open(slides.map(s => ({ ...s.item, planet: s.planet })), "태양계 CBT 모의고사");
+    }
+
+    // 카드 클릭 — data-sfx가 있으면 효과음과 빛 연출을 먼저 보여 준 뒤 엽니다.
     document.querySelectorAll(".card.clickable").forEach(card => {
       card.onclick = () => {
-        if (!card.dataset.sfx) return openQuiz(card.dataset.planet);
+        if (!card.dataset.sfx) return openFor(card);
         if (card.classList.contains("sfx-burst")) return;   // 연출 중 여러 번 누름 방지
         playSfx(card.dataset.sfx);
         card.classList.add("sfx-burst");
         setTimeout(() => {
           card.classList.remove("sfx-burst");
-          openQuiz(card.dataset.planet);
+          openFor(card);
         }, 650);
       };
     });
