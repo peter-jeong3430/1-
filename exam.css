@@ -1,0 +1,198 @@
+/* 시험지 페이지 (exam.html) — 공통 색상·글꼴은 style.css를 따릅니다. */
+
+/* ── 시험지 머리 ── */
+.exam-cover {
+  max-width: 1000px;
+  margin: 40px auto 24px;
+  padding: 28px 32px;
+  text-align: center;
+  background: linear-gradient(160deg, var(--space-2), rgba(14, 165, 233, 0.12));
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  border-radius: 18px;
+}
+.exam-kicker { color: var(--muted); font-size: 0.9rem; letter-spacing: 2px; }
+.exam-cover h2 { color: var(--sky-light); font-size: 2rem; margin: 4px 0 18px; }
+.exam-info {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.exam-info th, .exam-info td {
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  padding: 8px 10px;
+}
+.exam-info th { background: rgba(125, 211, 252, 0.15); color: var(--sky); width: 12%; font-weight: bold; }
+.exam-info td { color: var(--text); text-align: left; }
+.exam-info input {
+  width: 100%;
+  background: transparent; color: var(--text);
+  border: none; border-bottom: 1px dashed rgba(125, 211, 252, 0.5);
+  font-family: inherit; font-size: 0.95rem;
+  padding: 2px 0;
+}
+.exam-info input:focus { outline: none; border-bottom-color: var(--sky); }
+.exam-rule { color: var(--muted); font-size: 0.85rem; margin: 14px 0 18px; }
+.exam-start { padding: 12px 40px; font-size: 1.05rem; }
+.exam-start[hidden] { display: none; }
+
+/* ── 결과 ── */
+.exam-result {
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  padding: 20px 28px;
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  background: rgba(19, 34, 74, 0.9);
+  border: 2px solid var(--sky);
+  border-radius: 16px;
+  animation: fadeIn 0.3s;
+}
+.exam-result[hidden] { display: none; }
+.exam-stamp {
+  width: 110px; height: 110px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: bold;
+  border: 5px double; transform: rotate(-12deg);
+}
+.exam-stamp.ok { color: #4ade80; border-color: #4ade80; }
+.exam-stamp.no { color: #f87171; border-color: #f87171; }
+.exam-res-name { color: var(--muted); }
+.exam-res-score { color: var(--sky-light); }
+.exam-res-score b { font-size: 3rem; color: var(--sky); margin-right: 2px; }
+.exam-res-detail { color: var(--muted); font-size: 0.9rem; }
+.exam-res-actions { margin-left: auto; display: flex; flex-direction: column; gap: 8px; }
+
+/* ── 문제지 + 답안지 ── */
+.exam-layout { grid-template-columns: 1fr 280px; }
+.exam-layout[hidden] { display: none; }
+.exam-section {
+  color: var(--sky); font-size: 1.2rem;
+  border-bottom: 2px solid rgba(125, 211, 252, 0.4);
+  padding-bottom: 6px; margin: 8px 0 16px;
+}
+.exam-section:not(:first-child) { margin-top: 32px; }
+.exam-q {
+  position: relative;
+  background: rgba(19, 34, 74, 0.75);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  scroll-margin-top: 90px;
+}
+.exam-q.done { border-color: rgba(125, 211, 252, 0.6); }
+.exam-q-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.exam-no {
+  flex: 0 0 auto;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--sky); color: var(--space); font-weight: bold;
+}
+.exam-text { flex: 1; font-size: 1.05rem; padding-top: 2px; }
+.exam-topic {
+  flex: 0 0 auto;
+  font-size: 0.75rem; color: var(--sky-light);
+  border: 1px solid rgba(125, 211, 252, 0.4); border-radius: 20px;
+  padding: 1px 10px;
+}
+.exam-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.exam-opt {
+  display: flex; align-items: center; gap: 8px;
+  text-align: left;
+  background: transparent; color: var(--text);
+  border: 1px solid rgba(125, 211, 252, 0.3); border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit; font-size: 0.95rem; cursor: pointer;
+}
+.exam-opt:hover:not(:disabled) { background: rgba(125, 211, 252, 0.12); }
+.exam-opt .mark { color: var(--sky); font-size: 1.1rem; }
+.exam-opt.picked { background: var(--sky); color: var(--space); border-color: var(--sky); font-weight: bold; }
+.exam-opt.picked .mark { color: var(--space); }
+.exam-opt:disabled { cursor: default; }
+.exam-opt.correct { background: rgba(34, 197, 94, 0.3); border-color: #4ade80; color: var(--text); }
+.exam-opt.wrong { background: rgba(239, 68, 68, 0.3); border-color: #f87171; color: var(--text); }
+.exam-opt.correct .mark, .exam-opt.wrong .mark { color: var(--text); }
+
+/* 채점 표시: 선생님 빨간펜처럼 큰 ○ / ✕ */
+.exam-mark {
+  position: absolute; top: -6px; left: 2px;
+  font-size: 3.6rem; line-height: 1; font-weight: bold;
+  pointer-events: none;
+}
+.exam-q.right .exam-mark { color: rgba(74, 222, 128, 0.85); }
+.exam-q.wrong .exam-mark { color: rgba(248, 113, 113, 0.9); }
+.exam-q.wrong { border-color: rgba(248, 113, 113, 0.6); }
+.exam-explain {
+  margin-top: 12px; padding: 10px 12px;
+  background: rgba(11, 21, 48, 0.8);
+  border-left: 3px solid var(--sky);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.exam-q.wrong .exam-explain { border-left-color: #f87171; }
+body.only-wrong .exam-q.right { display: none; }
+
+/* 답안지 */
+.exam-omr {
+  position: sticky; top: 80px;
+  background: rgba(19, 34, 74, 0.92);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 16px;
+  padding: 16px;
+}
+.omr-time {
+  background: rgba(11, 21, 48, 0.8);
+  border-radius: 10px; padding: 8px 12px;
+  color: var(--muted); font-size: 0.9rem; text-align: center;
+}
+.omr-time b { color: var(--sky-light); font-size: 1.2rem; font-variant-numeric: tabular-nums; margin-left: 4px; }
+.omr-time b.warn { color: #f87171; animation: cbtBlink 1s infinite; }
+.omr-title { color: var(--sky); font-size: 0.9rem; margin: 14px 0 8px; }
+.omr-title small { color: var(--muted); font-weight: normal; }
+.omr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.omr-cell {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 4px 0;
+  background: transparent; color: var(--muted);
+  border: 1px solid rgba(125, 211, 252, 0.25); border-radius: 6px;
+  font-family: inherit; font-size: 0.75rem; cursor: pointer;
+}
+.omr-cell .a { min-height: 1.3em; font-size: 0.95rem; color: var(--sky-light); }
+.omr-cell.done { border-color: var(--sky); }
+.omr-cell.ok { border-color: #4ade80; } .omr-cell.ok .a { color: #4ade80; }
+.omr-cell.no { border-color: #f87171; } .omr-cell.no .a { color: #f87171; }
+.omr-left { color: var(--muted); font-size: 0.85rem; text-align: center; margin: 12px 0 8px; }
+.omr-left b { color: var(--sky-light); }
+.omr-submit, .omr-print { width: 100%; padding: 10px; }
+.omr-submit[hidden] { display: none; }
+.omr-print { margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .exam-layout { grid-template-columns: 1fr; }
+  .exam-omr { position: static; order: -1; }
+  .exam-options { grid-template-columns: 1fr; }
+  .exam-cover { margin: 20px 16px; padding: 20px; }
+  .exam-info th { width: auto; }
+  .exam-res-actions { margin-left: 0; width: 100%; }
+}
+
+/* ── 인쇄: 흰 종이에 검은 글씨 ── */
+@media print {
+  body { background: #fff !important; color: #000; }
+  header, footer, .exam-omr, .exam-start, .exam-res-actions, .exam-rule { display: none !important; }
+  .exam-cover, .exam-result, .exam-q {
+    background: #fff !important; border-color: #000 !important; color: #000;
+    box-shadow: none; animation: none;
+  }
+  .exam-cover h2, .exam-section, .exam-info th, .exam-info td, .exam-res-score, .exam-res-score b,
+  .exam-text, .exam-opt, .exam-opt .mark, .exam-topic, .exam-explain, .exam-kicker, .exam-res-name, .exam-res-detail {
+    color: #000 !important;
+  }
+  .exam-info th, .exam-info td { border-color: #000 !important; }
+  .exam-info th { background: #eee !important; }
+  .exam-layout { display: block !important; max-width: none; padding: 0; }
+  .exam-q { break-inside: avoid; }
+  .exam-no { background: #000 !important; color: #fff !important; }
+  .exam-opt { border-color: #999 !important; background: #fff !important; }
+  .exam-opt.picked { border: 2px solid #000 !important; font-weight: bold; }
+  .exam-explain { background: #f4f4f4 !important; }
+}

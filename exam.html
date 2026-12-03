@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시험지 - 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/exam.css?v=1">
+</head>
+<body class="page-exam">
+  <header>
+    <h1><a class="logo" href="index.html">🚀 우주과학 탐험</a></h1>
+    <nav>
+      <a href="index.html">홈</a>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="exam.html" class="active">시험지</a>
+      <a href="index.html#stars">별</a>
+      <a href="index.html#galaxy">은하</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <!-- 시험지 머리 -->
+  <section class="exam-cover">
+    <p class="exam-kicker">2026학년도 우주과학 탐험</p>
+    <h2>📝 우주과학 평가 시험지</h2>
+    <table class="exam-info">
+      <tr>
+        <th>과목</th><td>우주과학</td>
+        <th>문항 수</th><td><span id="info-count">-</span>문항</td>
+        <th>시험 시간</th><td><span id="info-time">-</span>분</td>
+      </tr>
+      <tr>
+        <th>이름</th><td colspan="3"><input type="text" id="exam-name" maxlength="20" placeholder="이름을 적어 주세요"></td>
+        <th>날짜</th><td id="info-date"></td>
+      </tr>
+    </table>
+    <p class="exam-rule">※ 문항마다 알맞은 답을 하나만 고르세요. 제출 전까지 답을 바꿀 수 있어요. 60점 이상이면 합격이에요.</p>
+    <button class="slide-btn primary exam-start" id="exam-start" disabled>문제 불러오는 중…</button>
+  </section>
+
+  <!-- 결과 (제출 후) -->
+  <section class="exam-result" id="exam-result" hidden>
+    <div class="exam-stamp" id="res-stamp"></div>
+    <div>
+      <p class="exam-res-name" id="res-name"></p>
+      <p class="exam-res-score"><b id="res-score">0</b>점</p>
+      <p class="exam-res-detail" id="res-detail"></p>
+    </div>
+    <div class="exam-res-actions">
+      <button class="slide-btn" id="res-wrong">✕ 틀린 문제만 보기</button>
+      <button class="slide-btn" id="res-print">🖨 인쇄하기</button>
+      <button class="slide-btn primary" id="res-retry">다시 풀기</button>
+    </div>
+  </section>
+
+  <div class="layout exam-layout" id="exam-layout" hidden>
+    <!-- 시험 문제 -->
+    <main class="exam-paper" id="exam-paper"></main>
+
+    <!-- 답안지 (오른쪽, 따라옴) -->
+    <div class="exam-omr" id="exam-omr">
+      <div class="omr-time">⏱ 남은 시간 <b id="omr-time">00:00</b></div>
+      <p class="omr-title">📋 답안지 <small>번호를 누르면 그 문제로 가요</small></p>
+      <div class="omr-grid" id="omr-grid"></div>
+      <p class="omr-left">안 푼 문제 <b id="omr-left">0</b>개</p>
+      <button class="slide-btn primary omr-submit" id="omr-submit">답안 제출</button>
+      <button class="slide-btn omr-print" id="omr-print">🖨 시험지 인쇄</button>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 우주과학 탐험 홈페이지</footer>
+
+  <script src="js/quiz-data.js?v=2"></script>
+  <script src="js/exam.js?v=1"></script>
+</body>
+</html>
