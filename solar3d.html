@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 3D - 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <!-- Three.js (인터넷에서 불러옴) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="page-3d">
+  <header>
+    <h1><a class="logo" href="index.html">🚀 우주과학 탐험</a></h1>
+    <nav>
+      <a href="index.html">홈</a>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html" class="active">태양계 3D</a>
+      <a href="index.html#stars">별</a>
+      <a href="index.html#galaxy">은하</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <div class="space3d" id="space3d">
+    <!-- 왼쪽 위: 조작판 -->
+    <div class="space-panel space-ui">
+      <h2>🌌 태양계 3D</h2>
+      <div class="space-row">
+        <label for="speed">공전 속도</label>
+        <input type="range" id="speed" min="0" max="5" step="0.1" value="1">
+        <span id="speed-val">1.0배</span>
+      </div>
+      <div class="space-row">
+        <button class="space-btn" id="pause">⏸ 멈춤</button>
+        <button class="space-btn" id="reset">🔭 전체 보기</button>
+      </div>
+      <div class="space-row">
+        <label><input type="checkbox" id="show-orbits" checked> 궤도선</label>
+        <label><input type="checkbox" id="show-labels" checked> 이름표</label>
+      </div>
+      <p class="space-sub">바로 가기</p>
+      <div class="planet-picks" id="planet-picks"></div>
+    </div>
+
+    <!-- 오른쪽 위: 고른 천체 정보 -->
+    <div class="space-panel space-info" id="space-info" hidden>
+      <button class="modal-close" id="info-close" aria-label="닫기">×</button>
+      <div class="info-icon" id="info-icon"></div>
+      <h3 id="info-name"></h3>
+      <p id="info-desc"></p>
+      <ul class="facts" id="info-facts"></ul>
+      <a class="more" href="solar.html">태양계 문제 풀러 가기 →</a>
+    </div>
+
+    <p class="space-hint">드래그: 회전 · 휠: 확대/축소 · 오른쪽 드래그: 이동 · 행성 클릭: 따라가기 · Esc: 전체 보기</p>
+    <p class="space-loading" id="space-loading">우주를 불러오는 중… 🚀</p>
+  </div>
+
+  <footer>&copy; 2026 우주과학 탐험 홈페이지</footer>
+
+  <script type="module" src="js/solar3d.js?v=3"></script>
+  <script>
+    // 8초 안에 3D가 시작되지 않으면 안내 문구를 보여 줍니다.
+    setTimeout(() => {
+      if (window.space3dReady) return;
+      document.getElementById("space-loading").textContent = location.protocol === "file:"
+        ? "3D를 보려면 폴더의 '서버 실행.bat'을 눌러 열어 주세요."
+        : "3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.";
+    }, 8000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <header>
+    <h1><a class="logo" href="index.html">🚀 우주과학 탐험</a></h1>
+    <nav>
+      <a href="index.html" class="active">홈</a>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="#stars">별</a>
+      <a href="#galaxy">은하</a>
+      <a href="#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="planet"></div>
+    <h2>끝없는 우주로 떠나는 여행</h2>
+    <p>태양계부터 머나먼 은하까지, 우주의 비밀을 함께 알아봐요.</p>
+  </section>
+
+  <div class="layout">
+    <main>
+      <h2 class="section-title">우주 이야기</h2>
+      <div class="cards">
+        <div class="card" id="solar">
+          <div class="icon">🪐</div>
+          <h3>태양계</h3>
+          <p>태양과 그 주위를 도는 8개의 행성, 위성, 소행성, 혜성으로 이루어져 있어요.</p>
+          <a class="more" href="solar.html">태양계 자세히 보기 →</a>
+        </div>
+        <div class="card" id="stars">
+          <div class="icon">⭐</div>
+          <h3>별의 일생</h3>
+          <p>별은 성운에서 태어나 빛을 내다가, 질량에 따라 백색 왜성이나 블랙홀이 돼요.</p>
+        </div>
+        <div class="card" id="galaxy">
+          <div class="icon">🌌</div>
+          <h3>은하</h3>
+          <p>수천억 개의 별이 모인 거대한 무리예요. 우리 태양계는 우리은하에 속해 있어요.</p>
+        </div>
+        <div class="card" id="explore">
+          <div class="icon">🛰️</div>
+          <h3>우주 탐사</h3>
+          <p>인공위성, 탐사선, 우주 망원경으로 사람이 직접 가기 어려운 곳까지 살펴봐요.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌙</div>
+          <h3>달</h3>
+          <p>지구의 유일한 자연 위성이에요. 모양이 바뀌는 건 햇빛을 받는 면이 달라 보이기 때문이에요.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🕳️</div>
+          <h3>블랙홀</h3>
+          <p>중력이 너무 강해서 빛조차 빠져나올 수 없는 천체예요.</p>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <h2>🧠 우주 퀴즈</h2>
+      <p class="hint">정답이라고 생각하는 보기를 눌러 보세요.</p>
+      <div id="quiz-list"></div>
+      <p class="score" id="score">점수: 0 / 5</p>
+    </aside>
+  </div>
+
+  <footer>&copy; 2026 우주과학 탐험 홈페이지</footer>
+
+  <script src="js/quiz-data.js?v=2"></script>
+  <script>
+    const list = document.getElementById("quiz-list");
+    const scoreEl = document.getElementById("score");
+    let score = 0;
+
+    // 문제는 data/quiz.csv에서 '페이지'가 '홈'인 줄을 읽어 옵니다.
+    loadQuizzes("홈").then(quizzes => {
+      scoreEl.textContent = `점수: 0 / ${quizzes.length}`;
+      quizzes.forEach((item, i) => {
+        const box = document.createElement("div");
+        box.className = "quiz";
+        box.innerHTML = `<span class="num"></span><p class="q"></p>
+          <div class="options"></div><p class="result"></p>`;
+        box.querySelector(".num").textContent = `문제 ${i + 1}`;
+        box.querySelector(".q").textContent = item.q;
+        const opts = box.querySelector(".options");
+        const result = box.querySelector(".result");
+
+        item.options.forEach((text, j) => {
+          const btn = document.createElement("button");
+          btn.textContent = text;
+          btn.onclick = () => {
+            const buttons = opts.querySelectorAll("button");
+            buttons.forEach(b => b.disabled = true);
+            buttons[item.answer].classList.add("correct");
+            if (j === item.answer) {
+              score++;
+              result.textContent = "정답이에요! 🎉";
+            } else {
+              btn.classList.add("wrong");
+              result.textContent = `아쉬워요. 정답은 '${item.options[item.answer]}'예요.`;
+            }
+            scoreEl.textContent = `점수: ${score} / ${quizzes.length}`;
+          };
+          opts.appendChild(btn);
+        });
+        list.appendChild(box);
+      });
+    }).catch(() => {
+      list.innerHTML = '<p class="quiz-error"></p>';
+      list.firstChild.textContent = quizLoadErrorMessage();
+      scoreEl.textContent = "";
+    });
+  </script>
+</body>
+</html>

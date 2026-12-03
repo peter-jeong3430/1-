@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 - 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <header>
+    <h1><a class="logo" href="index.html">🚀 우주과학 탐험</a></h1>
+    <nav>
+      <a href="index.html">홈</a>
+      <a href="solar.html" class="active">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="index.html#stars">별</a>
+      <a href="index.html#galaxy">은하</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="planet"></div>
+    <h2>태양계 여행</h2>
+    <p>태양과 그 둘레를 도는 8개의 행성을 차례로 만나 봐요.</p>
+  </section>
+
+  <div class="layout layout-full">
+    <main>
+      <h2 class="section-title">태양계의 중심, 태양</h2>
+      <div class="card sun-card card-wide">
+        <div class="icon">☀️</div>
+        <div>
+          <h3>태양</h3>
+          <p>태양계 전체 질량의 대부분을 차지하는 별이에요. 스스로 빛과 열을 내서 지구에 생명이 살 수 있게 해 줘요.</p>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" data-target="terrestrial">🌍 지구형 행성</button>
+        <button class="tab" data-target="jovian">🪐 목성형 행성</button>
+      </nav>
+
+      <section class="tab-panel active" id="terrestrial">
+        <h2 class="section-title">지구형 행성</h2>
+        <p class="section-desc">태양과 가깝고, 단단한 암석으로 이루어진 작은 행성들이에요. 행성 카드를 누르면 문제가 나와요.</p>
+        <div class="cards cards-2">
+          <div class="card clickable" data-planet="수성" data-sfx="warp">
+            <div class="icon">🌑</div>
+            <h3>수성</h3>
+            <p>태양과 가장 가깝고, 태양계에서 가장 작은 행성이에요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>0.39 AU</li>
+              <li><span>위성</span>없음</li>
+            </ul>
+          </div>
+          <div class="card clickable" data-planet="금성" data-sfx="heat">
+            <div class="icon">🟡</div>
+            <h3>금성</h3>
+            <p>두꺼운 이산화탄소 대기 때문에 태양계에서 가장 뜨거운 행성이에요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>0.72 AU</li>
+              <li><span>위성</span>없음</li>
+            </ul>
+          </div>
+          <div class="card clickable" data-planet="지구" data-sfx="chime">
+            <div class="icon">🌍</div>
+            <h3>지구</h3>
+            <p>액체 상태의 물이 있고, 생명이 사는 것으로 알려진 유일한 행성이에요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>1 AU</li>
+              <li><span>위성</span>1개 (달)</li>
+            </ul>
+          </div>
+          <div class="card clickable" data-planet="화성" data-sfx="rumble">
+            <div class="icon">🔴</div>
+            <h3>화성</h3>
+            <p>흙 속의 산화철 때문에 붉게 보여요. 태양계에서 가장 높은 화산이 있어요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>1.52 AU</li>
+              <li><span>위성</span>2개</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="jovian">
+        <h2 class="section-title">목성형 행성</h2>
+        <p class="section-desc">태양에서 멀고, 주로 기체나 얼음으로 이루어진 거대한 행성들이에요. 행성 카드를 누르면 문제가 나와요.</p>
+        <div class="cards cards-2">
+          <div class="card clickable" data-planet="목성" data-sfx="storm">
+            <div class="icon">🟠</div>
+            <h3>목성</h3>
+            <p>태양계에서 가장 큰 행성이에요. 거대한 폭풍인 '대적점'이 있어요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>5.2 AU</li>
+              <li><span>위성</span>아주 많음</li>
+            </ul>
+          </div>
+          <div class="card clickable" data-planet="토성" data-sfx="ring">
+            <div class="icon">🪐</div>
+            <h3>토성</h3>
+            <p>얼음과 암석 조각으로 된 아름다운 고리가 있어요. 밀도가 물보다 낮아요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>9.5 AU</li>
+              <li><span>위성</span>아주 많음</li>
+            </ul>
+          </div>
+          <div class="card clickable" data-planet="천왕성" data-sfx="tilt">
+            <div class="icon">🔵</div>
+            <h3>천왕성</h3>
+            <p>자전축이 거의 옆으로 누워 있어서, 굴러가듯 태양 둘레를 돌아요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>19.2 AU</li>
+              <li><span>위성</span>많음</li>
+            </ul>
+          </div>
+          <div class="card clickable" data-planet="해왕성" data-sfx="wind">
+            <div class="icon">🌀</div>
+            <h3>해왕성</h3>
+            <p>태양에서 가장 먼 행성이에요. 태양계에서 가장 강한 바람이 불어요.</p>
+            <ul class="facts">
+              <li><span>태양과의 거리</span>30.1 AU</li>
+              <li><span>위성</span>많음</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <p class="note">※ AU(천문단위): 지구와 태양 사이의 평균 거리, 약 1억 5천만 km예요.</p>
+    </main>
+  </div>
+
+  <!-- 문제 팝업 (슬라이드형) -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal slide-modal" role="dialog" aria-modal="true" aria-label="태양계 문제">
+      <div class="modal-head">
+        <span class="num">태양계 문제</span>
+        <div class="dots" id="modal-dots"></div>
+        <button class="modal-close" id="modal-close" aria-label="닫기">×</button>
+      </div>
+      <div class="slide-viewport">
+        <div class="slide-track" id="slide-track"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="slide-btn" id="slide-prev">← 이전</button>
+        <p class="modal-score" id="modal-score"></p>
+        <button class="slide-btn primary" id="slide-next" disabled>다음 →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 우주과학 탐험 홈페이지</footer>
+
+  <script src="js/quiz-data.js?v=2"></script>
+  <script src="js/sfx.js?v=2"></script>
+  <script>
+    // 지구형 / 목성형 행성 탭 전환
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".tab-panel");
+    function showPanel(id) {
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.target === id));
+      panels.forEach(p => p.classList.toggle("active", p.id === id));
+    }
+    tabs.forEach(tab => {
+      tab.onclick = () => {
+        showPanel(tab.dataset.target);
+        history.replaceState(null, "", "#" + tab.dataset.target);
+      };
+    });
+    if (location.hash === "#jovian") showPanel("jovian");
+
+    // 행성별 태양계 문제 — data/quiz.csv에서 '페이지'가 '태양계'인 줄을 읽어 옵니다.
+    // 슬라이드 순서: 페이지의 행성 카드 순서(수성 → 해왕성) → 행성 안에서는 CSV 줄 순서
+    const planetOrder = [...document.querySelectorAll(".card.clickable")].map(c => c.dataset.planet);
+    let slides = [];        // [{ planet, no, count, item, answered, ok, el }]
+    let current = 0;
+    let loadError = "";
+
+    const modal = document.getElementById("modal");
+    const track = document.getElementById("slide-track");
+    const dotsEl = document.getElementById("modal-dots");
+    const scoreEl = document.getElementById("modal-score");
+    const prevBtn = document.getElementById("slide-prev");
+    const nextBtn = document.getElementById("slide-next");
+
+    loadQuizzes("태양계").then(rows => {
+      planetOrder.forEach(planet => {
+        const list = rows.filter(r => r.topic === planet);
+        list.forEach((item, k) => slides.push({ planet, no: k + 1, count: list.length, item, answered: false, ok: false }));
+      });
+      buildSlides();
+    }).catch(() => { loadError = quizLoadErrorMessage(); });
+
+    // 문제 하나 = 슬라이드 한 장
+    function buildSlides() {
+      track.innerHTML = "";
+      dotsEl.innerHTML = "";
+      slides.forEach((s, idx) => {
+        const el = document.createElement("div");
+        el.className = "slide";
+        el.innerHTML = `<h3 class="modal-title"></h3><p class="q"></p><div class="options"></div><p class="result"></p>`;
+        el.querySelector(".modal-title").textContent = s.planet + (s.count > 1 ? `  ${s.no} / ${s.count}` : "");
+        el.querySelector(".q").textContent = s.item.q;
+        const opts = el.querySelector(".options");
+        s.item.options.forEach((text, j) => {
+          const btn = document.createElement("button");
+          btn.innerHTML = `<b>${j + 1}</b> `;
+          btn.append(text);
+          btn.onclick = () => answer(idx, j);
+          opts.appendChild(btn);
+        });
+        s.el = el;
+        track.appendChild(el);
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dotsEl.appendChild(dot);
+      });
+      // 마지막 장: 결과
+      const end = document.createElement("div");
+      end.className = "slide slide-end";
+      end.innerHTML = `<div class="end-icon">🏆</div><h3 class="modal-title" id="end-title"></h3>
+        <p class="q" id="end-score"></p>
+        <div class="review" id="review"></div>
+        <button class="slide-btn primary" id="restart">처음부터 다시 풀기</button>`;
+      track.appendChild(end);
+      end.querySelector("#restart").onclick = restart;
+      reviewIdx = 0;
+    }
+
+    // 오답풀이 — 결과 장에서 틀린 문제를 한 장씩 넘겨 보며 해설을 읽습니다.
+    let reviewIdx = 0;
+    function renderReview() {
+      const box = document.getElementById("review");
+      const wrong = slides.filter(s => s.answered && !s.ok);
+      box.innerHTML = "";
+      if (!wrong.length) {
+        box.className = "review review-empty";
+        box.textContent = slides.some(s => s.answered)
+          ? "틀린 문제가 없어요. 완벽해요! 🌟"
+          : "아직 푼 문제가 없어요.";
+        return;
+      }
+      box.className = "review";
+      reviewIdx = Math.min(reviewIdx, wrong.length - 1);
+      const s = wrong[reviewIdx];
+      box.innerHTML = `
+        <div class="review-head">
+          <button class="review-nav" id="review-prev" aria-label="이전 오답">◀</button>
+          <span>📝 오답풀이 ${reviewIdx + 1} / ${wrong.length}</span>
+          <button class="review-nav" id="review-next" aria-label="다음 오답">▶</button>
+        </div>
+        <p class="review-q"><b></b> <span></span></p>
+        <p class="review-ans mine">✗ 내 답: <span></span></p>
+        <p class="review-ans right">✓ 정답: <span></span></p>
+        <p class="review-explain">💡 <span></span></p>`;
+      box.querySelector(".review-q b").textContent = s.planet;
+      box.querySelector(".review-q span").textContent = s.item.q;
+      box.querySelector(".mine span").textContent = s.item.options[s.choice];
+      box.querySelector(".right span").textContent = s.item.options[s.item.answer];
+      box.querySelector(".review-explain span").textContent = s.item.explain || "해설이 아직 없어요. data/quiz.csv의 '해설' 칸에 적어 주세요.";
+      const prev = box.querySelector("#review-prev");
+      const next = box.querySelector("#review-next");
+      prev.disabled = reviewIdx === 0;
+      next.disabled = reviewIdx === wrong.length - 1;
+      prev.onclick = () => { reviewIdx--; renderReview(); };
+      next.onclick = () => { reviewIdx++; renderReview(); };
+    }
+
+    function answer(idx, j) {
+      const s = slides[idx];
+      if (s.answered) return;
+      s.answered = true;
+      s.choice = j;
+      s.ok = j === s.item.answer;
+      const buttons = s.el.querySelectorAll(".options button");
+      buttons.forEach(b => b.disabled = true);
+      buttons[s.item.answer].classList.add("correct");
+      if (!s.ok) buttons[j].classList.add("wrong");
+      s.el.querySelector(".result").textContent = s.ok
+        ? "정답이에요! 🎉"
+        : `아쉬워요. 정답은 '${s.item.options[s.item.answer]}'예요.`;
+      update();
+      nextBtn.focus();
+    }
+
+    function goTo(idx, animate = true) {
+      current = Math.max(0, Math.min(idx, slides.length));   // slides.length = 결과 장
+      track.classList.toggle("no-anim", !animate);
+      track.style.transform = `translateX(-${current * 100}%)`;
+      update();
+    }
+
+    function update() {
+      const done = slides.filter(s => s.answered).length;
+      const correct = slides.filter(s => s.ok).length;
+      scoreEl.textContent = `푼 문제 ${done} / ${slides.length} · 맞힌 문제 ${correct}`;
+      [...dotsEl.children].forEach((d, k) => {
+        d.className = "dot" + (k === current ? " now" : "") +
+          (slides[k].answered ? (slides[k].ok ? " ok" : " no") : "");
+      });
+      const onEnd = current === slides.length;
+      prevBtn.disabled = current === 0;
+      nextBtn.hidden = onEnd;
+      nextBtn.disabled = !onEnd && !slides[current].answered;
+      nextBtn.textContent = current === slides.length - 1 ? "결과 보기 →" : "다음 →";
+      if (onEnd) document.getElementById("end-title").textContent =
+        done < slides.length ? "마지막 문제까지 왔어요!" : "모든 문제를 풀었어요!";
+      if (onEnd) document.getElementById("end-score").textContent =
+        `${slides.length}문제 중 ${correct}문제를 맞혔어요.` +
+        (done < slides.length ? ` 아직 안 푼 문제 ${slides.length - done}개는 ← 이전으로 돌아가 풀 수 있어요.` : "");
+      if (onEnd) renderReview();
+    }
+
+    function restart() {
+      slides.forEach(s => { s.answered = false; s.ok = false; s.choice = null; });
+      buildSlides();
+      goTo(0);
+    }
+
+    function openQuiz(planet) {
+      const idx = slides.findIndex(s => s.planet === planet);
+      if (idx < 0) {
+        alert(loadError || `아직 ${planet} 문제가 없어요. data/quiz.csv에 추가해 주세요.`);
+        return;
+      }
+      modal.classList.add("open");
+      goTo(idx, false);
+      document.getElementById("modal-close").focus();
+    }
+
+    function closeQuiz() { modal.classList.remove("open"); }
+
+    // 카드 클릭 — data-sfx가 있으면 효과음과 빛 연출을 먼저 보여 준 뒤 팝업을 엽니다.
+    document.querySelectorAll(".card.clickable").forEach(card => {
+      card.onclick = () => {
+        if (!card.dataset.sfx) return openQuiz(card.dataset.planet);
+        if (card.classList.contains("sfx-burst")) return;   // 연출 중 여러 번 누름 방지
+        playSfx(card.dataset.sfx);
+        card.classList.add("sfx-burst");
+        setTimeout(() => {
+          card.classList.remove("sfx-burst");
+          openQuiz(card.dataset.planet);
+        }, 650);
+      };
+    });
+    prevBtn.onclick = () => goTo(current - 1);
+    nextBtn.onclick = () => goTo(current + 1);
+    document.getElementById("modal-close").onclick = closeQuiz;
+    modal.onclick = e => { if (e.target === modal) closeQuiz(); };
+
+    // 키보드: 1~4 답 고르기, ← → 넘기기, Esc 닫기
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeQuiz();
+      else if (e.key === "ArrowLeft" && !prevBtn.disabled) goTo(current - 1);
+      else if (e.key === "ArrowRight" && !nextBtn.disabled && !nextBtn.hidden) goTo(current + 1);
+      else if (/^[1-4]$/.test(e.key) && current < slides.length) {
+        const k = Number(e.key) - 1;
+        if (k < slides[current].item.options.length) answer(current, k);
+      }
+    });
+
+    // 휴대폰: 옆으로 밀어서 넘기기
+    let touchX = null;
+    track.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (dx > 50 && !prevBtn.disabled) goTo(current - 1);
+      if (dx < -50 && !nextBtn.disabled && !nextBtn.hidden) goTo(current + 1);
+    });
+  </script>
+</body>
+</html>
